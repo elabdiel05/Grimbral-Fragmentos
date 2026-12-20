@@ -1,4 +1,4 @@
-﻿package com.fovistudios.grimbral;
+package com.fovistudios.grimbral;
 
 import com.fovistudios.grimbral.item.CorazonSangreItem;
 import com.fovistudios.grimbral.item.EspadaOscuridadItem;

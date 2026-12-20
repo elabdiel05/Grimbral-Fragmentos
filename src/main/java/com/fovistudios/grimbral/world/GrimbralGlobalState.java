@@ -1,4 +1,4 @@
-﻿package com.fovistudios.grimbral.world;
+package com.fovistudios.grimbral.world;
 
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryWrapper;

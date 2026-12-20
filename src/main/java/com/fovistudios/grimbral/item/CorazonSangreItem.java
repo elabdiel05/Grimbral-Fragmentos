@@ -1,4 +1,4 @@
-﻿package com.fovistudios.grimbral.item;
+package com.fovistudios.grimbral.item;
 
 import com.fovistudios.grimbral.GrimbralMod;
 import com.fovistudios.grimbral.world.GrimbralGlobalState;
