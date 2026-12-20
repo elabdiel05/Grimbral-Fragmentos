@@ -1,0 +1,20 @@
+﻿{
+  "schemaVersion": 1,
+  "id": "grimbral",
+  "version": "1.0.0",
+  "name": "Grimbral fragmentos",
+  "description": "Primer evento de FoviStudios: Fragmentos de Luz, Oscuridad y Sangre.",
+  "authors": ["FoviStudios"],
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.fovistudios.grimbral.GrimbralMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~26.1.2",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
