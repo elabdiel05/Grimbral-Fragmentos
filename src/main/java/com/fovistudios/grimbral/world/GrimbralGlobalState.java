@@ -1,39 +1,32 @@
 package com.fovistudios.grimbral.world;
 
-import net.minecraft.nbt.NbtCompound;
-import net.minecraft.registry.RegistryWrapper;
+import com.mojang.serialization.Codec;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.world.PersistentState;
-import net.minecraft.world.World;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.saveddata.SavedDataType;
 
-public class GrimbralGlobalState extends PersistentState {
-    private static final String NAME = "grimbral_global_state";
+public class GrimbralGlobalState extends SavedData {
     public boolean corazonSangreActivado = false;
+
+    public static final Codec<GrimbralGlobalState> CODEC = Codec.BOOL.fieldOf("corazonSangreActivado")
+            .xmap(GrimbralGlobalState::new, state -> state.corazonSangreActivado)
+            .codec();
+
+    public static final SavedDataType<GrimbralGlobalState> TYPE = new SavedDataType<>(
+            Identifier.fromNamespaceAndPath("grimbral", "global_state"),
+            GrimbralGlobalState::new,
+            CODEC,
+            null
+    );
 
     public GrimbralGlobalState() {}
 
-    public static GrimbralGlobalState createFromNbt(NbtCompound tag, RegistryWrapper.WrapperLookup registries) {
-        GrimbralGlobalState state = new GrimbralGlobalState();
-        state.corazonSangreActivado = tag.getBoolean("corazonSangreActivado");
-        return state;
-    }
-
-    @Override
-    public NbtCompound writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
-        nbt.putBoolean("corazonSangreActivado", corazonSangreActivado);
-        return nbt;
+    public GrimbralGlobalState(boolean activado) {
+        this.corazonSangreActivado = activado;
     }
 
     public static GrimbralGlobalState get(MinecraftServer server) {
-        return server.getWorld(World.OVERWORLD)
-                .getPersistentStateManager()
-                .getOrCreate(
-                        new PersistentState.Type<>(
-                                GrimbralGlobalState::new,
-                                GrimbralGlobalState::createFromNbt,
-                                null
-                        ),
-                        NAME
-                );
+        return server.overworld().getDataStorage().computeIfAbsent(TYPE);
     }
 }
