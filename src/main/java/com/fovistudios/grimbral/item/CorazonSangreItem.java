@@ -7,7 +7,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -33,8 +32,8 @@ public class CorazonSangreItem extends Item {
 
                 for (ServerPlayer p : server.getPlayerList().getPlayers()) {
                     GrimbralMod.aplicarBuffCorazon(p);
-                    p.displayClientMessage(Component.literal("§4§l[GRIMBRAL] §c" + entity.getName().getString()
-                            + " ha consumido el Corazón de Sangre. ¡Todo el Sow recibe su poder!"), false);
+                    p.sendSystemMessage(Component.literal("§4§l[GRIMBRAL] §c" + entity.getName().getString()
+                            + " ha consumido el Corazón de Sangre. ¡Todo el Sow recibe su poder!"));
                     p.playSound(SoundEvents.WITHER_SPAWN, 0.8F, 0.7F);
                 }
             }
